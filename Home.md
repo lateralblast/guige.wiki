@@ -53,9 +53,9 @@ Resources
 
 Further documentation/resources:
 
-[Command Line Examples](Examples)
-[Usage Information](Usage)
-[Grub Command Line Processing](Grub)
-[Prerequisites](Prerequisites)
-[Manual Process Behind Creating An ISO](Process)
+- [Command Line Examples](Examples)
+- [Usage Information](Usage)
+- [Grub Command Line Processing](Grub)
+- [Prerequisites](Prerequisites)
+- [Manual Process Behind Creating An ISO](Process)
 
