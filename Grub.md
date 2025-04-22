@@ -10,7 +10,7 @@ This is useful if you want to create a generic boot ISO that you can modify thin
 username, disk, NIC, etc on a per case basis. With past install options, like preseed based
 installations of older version of Ubuntu, this was somewhat possible, e.g. deciding the locale, etc.
 Currently with subiquity based cloud-init installations, this does not appear to be possible
-out of the box, thus I've added the capability.
+out of the box, thus I've some capability.
 
 Currently, the following parameters are supported:
 
@@ -23,10 +23,6 @@ Currently, the following parameters are supported:
 - Kernel
 - Layout
 - Locale
-- IP
-- CIDR
-- DNS
-- Gateway
 
 These options then become part of the grub boot command line on the ISO, and can thus be edited:
 
