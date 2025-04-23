@@ -136,95 +136,265 @@ Usage: guige --action [action] --options [options]
 --zfsroot                ZFS root name (default: zfsroot)
 ```
 
-You can get more usage information by using the usage tag with the action switch:
+You can get more usage information by using the usage tag with the the option of action switch, e.g.:
 
 ```
-./guige.sh --usage
+./guige.sh --usage options
 
-actions
--------
+Usage: guige.sh --action [action] --option [option]
 
-checkracadm:            Check RACADM requirements are installed
-runracadm:              Run racadm to deploy image
-createexport:           Create export for image (e.g. NFS)
-createansible:          Create ansible stanza
-runansible:             Run ansible stanza
-printenv:               Prints environment
-checkdocker:            Check docker config
-checkdirs:              Check work directories
-getiso:                 Download ISO
-justiso:                Just perform the ISO creation steps rather than all steps
-checkrequired:          Check required packages
-installrequired:        Install required packages
-createautoinstall:      Just create autoinstall files
-runchrootscript:        Just run chroot script
-createiso:              Create ISO
-createisoandsquashfs:   Create ISO and squashfs
-dockeriso:              Use Docker to create ISO
-dockerisoandsquashfs:   Use Docker to create ISO
-queryiso:               Query ISO for information
-listalliso:             List all ISOs
-listiso:                List ISOs
-createvm:               Create VM (default: KVM)
-deletevm:               Delete VM (default: KVM)
-
-options
--------
-
-cluster:                Install cluster related packages (pcs, gluster, etc)  (default: false)
-kvm:                    Install KVM related packages (virt-manager, cloud-image-utils, etc) (default: false)
-sshkey:                 Add SSH key from ~/.ssh if present (default fales)
-biosdevname:            Enable biosdevname kernel parameters (default: false)
-nounmount:              Don't unmount filesystems (useful for troubleshooting) (default: false)
-testmode:               Don't execute commands (useful for testing and generating a script) (default: false)
-efi:                    Create UEFI based ISO
-bios:                   Create BIOS based ISO
-verbose:                Verbose output (default: false)
-interactive:            Interactively ask questions (default: false)
-autoupgrades:           Allow autoupgrades
-hwekernel:              Don't install HWE kernel packages (Ubuntu) (default: true)
-nohwekernel:            Don't install HWE kernel packages
-multipath:              Don't load multipath kernel module (default: false)
-nomultipath:            Don't load multipath kernel module
-plaintextpassword:      Use plaintext password (default: false)
-mediacheck:             Do media check (default: false)
-nolockroot:             Don't lock root account
-noactivate:             Don't activate network
-noipv4:                 Disable IPv4
-noipv6:                 Disable IPv6
-plaintext:              Plain text password
-staticip:               Use static IP
-dhcp:                   Use DHCP
-nochroot:               Don't run chroot script (default: true)
-chroot:                 Run chroot script
-refreshinstaller:       Refresh installer (default: false)
-norefreshinstaller:     Don't refresh installer
-nvme:                   Additional NVMe config (default: false)
-nonvme:                 No additional NVMe config
-geoip:                  Use Geo IP (default: true)
-nogeoip:                Don't use Geo IP
-reorderuefi:            Reorder UEFI devices on reboot (default: true)
-noreorderuefi:          Don't reorder UEFI devices on reboot
-compression:            Compress filesystem(s) if supported (default: true)
-nocompression:          Don't compress filesystem(s)
-strict:                 Enable -eu shell options (useful for debuging) (default: false)
-nostrict:               Disable -eu shell options
-debug:                  Enable -x shell option (useful for debuging)   (default: false)
-nodebug:                Disable -x shell option
-
-postinstall
------------
-
-distupgrade:            Do distribution upgrade as part of install process
-packages:               Install packages as part of install process
-updates:                Do updates as part of install process
-upgrades:               Do upgrades as part of install process
-all:                    Do all updates as part of install process
-
-Examples
---------
-
-Create an ISO with a static IP configuration:
-
-guige.sh --action createiso --options verbose --ip 192.168.1.211 --cidr 24 --dns 8.8.8.8 --gateway 192.168.1.254
+option(s):
+---------
+activate (default = true)
+   Active network
+aptnews (default = false)
+   Enable apt news
+autoinstall (default = false)
+   Enable autoinstall
+autoupgrade (default = false)
+   Enable auto upgrade
+biosdevname (default = false)
+   Use biosdevname
+bootserverfile (default = false)
+   Enable bootserver file
+checkci (default = false)
+   Check cloud-init
+checkdocker (default = false)
+   Check docker
+checkworkdir (default = false)
+   Check work directory
+chroot (default = true)
+   Do chroot
+clean (default = false)
+   Clean up old files
+clusterpackages (default = false)
+   Enable cluster packages
+compression (default = true)
+   Enable compression
+createautoinstall (default = false)
+   Create autoinstall files
+createansible (default = false)
+   Create ansible
+createexport (default = false)
+   Create export
+createisovm (default = false)
+   Create ISO based VM
+checkracadm (default = false)
+   Create racadm config
+createcivm (default = false)
+   Create cloud-init base VM
+createiso (default = true)
+   Create ISO
+createvm (default = false)
+   Create VM
+daily (default = false)
+   Build daily ISO
+debug (default = false)
+   Enable debug flag
+defaultroute (default = true)
+   Enable default route
+deletecivm (default = false)
+   Delete cloud-init based VM
+deleteisovm (default = false)
+   Delete ISO base VM
+deletevm (default = false)
+   Delete VM
+dhcp (default = true)
+   Enable DHCP
+distupgrade (default = false)
+   Enable dist-upgrade
+docker (default = false)
+   Use docker
+earlypackages (default = false)
+   Enable early packages
+executeracadm (default = false)
+   Execute racadm cofngi
+firstboot (default = disabled)
+   Enable first boot
+force (default = false)
+   Force actions
+forceall (default = false)
+   Force all actions
+fulliso (default = false)
+   Perfom all ISO functions
+geoip (default = true)
+   Enable GeoIP
+getiso (default = false)
+   Get ISO
+grubfile (default = false)
+   Create GRUB file
+grubparse (default = false)
+   Enable GRUB parser
+grubparseall (default = false)
+   Enable all GRUB parsers
+help (default = true)
+   Enable help
+hwekernel (default = true)
+   Enable HWE kernel
+installcodecs (default = false)
+   Install codecs
+installdrivers (default = false)
+   Install drivers
+installpackages (default = false)
+   Install packages
+installrequiredpackages (default = false)
+   Install required packages
+installserver (default = false)
+   Install server
+installuser (default = false)
+   Enable install user
+interactivemode (default = false)
+   Run in interactive mode
+ipv4 (default = true)
+   Emable IPv4
+ipv6 (default = true)
+   Enable IPv6
+isolinuxfile (default = false)
+   Create isolinux file
+justiso (default = false)
+   Create ISO only
+ksquiet (default = false)
+   Enable Kickstart quiet mode
+kstest (default = false)
+   Perform Kickstart validation
+kstext (default = false)
+   Enable kickstart text mode
+kvmpackages (default = false)
+   Enable KVM packages
+latepackages (default = false)
+   Enable late packages
+latest (default = false)
+   Enable latest
+listisos (default = false)
+   List ISOS
+listvms (default = false)
+   List VMs
+lockpassword (default = false)
+   Lock password
+lockroot (default = true)
+   Lock root
+mediacheck (default = false)
+   Enable media check
+multipath (default = false)
+   Enable multipath
+networkupdates (default = false)
+   Enable network based updates
+nomultipath (default = false)
+   Enable no multipath
+nounmount (default = false)
+   Do not unmount ISOs etc after creating ISO
+nvme (default = false)
+   Enable NVMe
+oldinstaller (default = false)
+   Enable old installer
+packageupdates (default = false)
+   Enable package updates
+packageupgrades (default = false)
+   Enable package upgrades
+plaintextpassword (default = false)
+   Enable plain text passwords
+preservesources (default = false)
+   Preserve sources
+printenv (default = false)
+   Print environment
+query (default = false)
+   Enable query
+refreshinstaller (default = false)
+   Refresh installer
+reorderuefi (default = false)
+   Re-order UEFI
+runchrootscript (default = false)
+   Run chroot script
+scpheader (default = false)
+   Enable SCP header
+searchdrivers (default = false)
+   Enable search drivers
+secureboot (default = true)
+   Enable secure boot
+serial (default = true)
+   Enable serial
+sshkey (default = true)
+   Enable SSH key
+strict (default = false)
+   Enable strict mode
+testmode (default = false)
+   Enable test mode
+unmount (default = true)
+   Unmount ISO etc after creating ISO
+updatesquashfs (default = false)
+   Update squashfs
+verbose (default = false)
+   Enable verbose mode
+zfs (default = false)
+   Enable ZFS
+zfsfilesystems (default = false)
+   Enable XFS datasets
 ```
+
+Information about actions:
+
+```
+./guige.sh --usage action
+
+Usage: guige.sh --action [action]
+
+action(s):
+---------
+checkdocker)
+    Check Docker
+checkracadm)
+    Check racadm
+checkshellcheck|shellcheck)
+    Shellcheck script
+checkworkdir|checkdirs)
+    Check work directories
+createansible)
+    Create ansible
+createautoinstall)
+    Create autoinstall
+createcivm)
+    Create cloud-init based VM
+createdockeriso)
+    Create ISO using docker
+createdockerisoandsquashfs)
+    Create ISO and update squashfs using docker
+createexport)
+    Ceate export
+createiso|fulliso)
+    Create ISO
+createisoandsquashfs)
+    Create ISO and update squashfs
+createisovm)
+    Create ISO based VM
+deletecivm)
+    Delete cloud-init based VM
+deleteisovm)
+    Delete ISO based VM
+getiso)
+    Get ISO
+help|printhelp)
+    Print help
+installreq*|checkreq*)
+    Install/Check required packages
+listalliso*|listiso*)
+    List ISOs
+listswitches)
+    List switches
+listvm)
+    List VMs
+printenv)
+    Print environment
+queryiso)
+    Query ISO
+runansible)
+    Run ansible
+runchrootscript)
+    Run chroot script
+runracadm)
+    Run racadm
+unmount)
+    Unmount ISOs etc
+usage|printusage)
+    Print usage information
+```
+
