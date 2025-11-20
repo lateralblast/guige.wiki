@@ -23,6 +23,14 @@ The following packages are optional for additional features:
 - kvm (required for building KVM test VM for testing ISO)
 - Use ksvalidator to check kickstart files if available (pip install pykickstart)
 
+For creating and testing KVM VMs:
+
+- libvirt-clients 
+- libosinfo-bin
+- libguestfs-tools
+- virt-manager
+- cloud-image-utils
+
 For best results:
 
 - When creating ZFS based installs UEFI should be used for the entirety of install process
