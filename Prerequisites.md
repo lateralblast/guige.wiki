@@ -1,5 +1,5 @@
-Prerequisites
--------------
+Software Prerequisites
+----------------------
 
 The Following packages are required on Linux (or in the Docker container when building ISO on non Linux platforms):
 
@@ -23,6 +23,9 @@ The following packages are optional for additional features:
 - kvm (required for building KVM test VM for testing ISO)
 - Use ksvalidator to check kickstart files if available (pip install pykickstart)
 
+Virtual Machine Prerequisites
+-----------------------------
+
 For creating and testing KVM VMs:
 
 - libvirt-clients 
@@ -30,6 +33,50 @@ For creating and testing KVM VMs:
 - libguestfs-tools
 - virt-manager
 - cloud-image-utils
+
+Network bridge:
+
+A network bridge is required for KVM VMs to have external network connectivity.
+
+An example of a network bridge configuration at the host level:
+
+```
+network:
+  version: 2
+  ethernets:
+    enp0s31f6:
+      dhcp4: false
+      dhcp6: false
+  bridges:
+    br0:
+      addresses:
+      - "192.168.1.224/24"
+      nameservers:
+        addresses:
+        - 8.8.8.8
+      interfaces:
+      - enp0s31f6
+      routes:
+      - to: "default"
+        via: "192.168.1.254"
+```
+
+An example of network configuration at the KVM level:
+
+```
+echo "<network>" > /tmp/br0.xml
+echo "  <name>br0</name>" >> /tmp/br0.xml
+echo "  <forward mode='bridge'/>" >> /tmp/br0.xml
+echo "  <bridge name='br0'/>" >> /tmp/br0.xml
+echo "</network>" >> /tmp/br0.xml
+
+sudo virsh net-define /tmp/br0.xml
+sudo sudo virsh net-start br0
+sudo sudo virsh net-autostart br0
+```
+
+General Prerequisites
+---------------------
 
 For best results:
 
