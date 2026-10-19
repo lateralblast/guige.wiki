@@ -124,3 +124,9 @@ List ISOs with efi in name:
 ```
 ./guige.sh --action listallisos --search efi
 ```
+
+Deploy ISO shared via SMB to a Dell machine (maps ISO via racadm, and then sets boot device to virtual ISO, then reboots machine so that it boots from ISO and thus installs):
+
+```
+./guige.sh --deployiso --idracip 192.168.8.170 --idracuser root --idracpass calvin --booturl //192.168.9.102/public/isos/r730p0.iso --verbose
+```
